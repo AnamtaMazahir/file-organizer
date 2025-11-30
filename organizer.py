@@ -1,7 +1,9 @@
 import os
 import shutil
 
-path = "/home/anamta-mazahir/messy_folder"
+user_home = os.path.expanduser("~")
+path = os.path.join(user_home, "Downloads")
+
 
 for filename in os.listdir(path):
     if filename.lower().endswith(".png"):
