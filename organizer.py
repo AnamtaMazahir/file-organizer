@@ -2,6 +2,27 @@ import os
 import shutil
 
 print("File Ogranizer 3000")
+
+EXTENSIONS = {
+    ".png": "Images",
+    ".jpg": "Images",
+    ".jpeg": "Images",
+    ".gif": "Images",
+    ".webp": "Images",
+
+    ".mp4": "Videos",
+    ".mkv": "Videos",
+
+    ".pdf": "Docs",
+    ".txt": "Docs",
+    ".docs": "Docs",
+    ".pptx": "Docs",
+
+    ".zip": "Archives",
+    ".tar": "Archives",
+    ".gz": "Archives"
+}
+
 target_folder = input(
     "Enter the folder path to clean(or press Enter for Downloads): ")
 
@@ -15,23 +36,17 @@ print(f"Cleaning: {target_folder}...")
 
 
 for filename in os.listdir(target_folder):
-    if filename.lower().endswith(".png"):
+    name, ext = os.path.splitext(filename)
+
+    ext = ext.lower()
+
+    if ext in EXTENSIONS:
+        folder_name = EXTENSIONS[ext]
+
         src = os.path.join(target_folder, filename)
-        dst_folder = os.path.join(target_folder, "Images")
+        dst_folder = os.path.join(target_folder, folder_name)
+
         os.makedirs(dst_folder, exist_ok=True)
         shutil.move(src, dst_folder)
-        print(f"Moved Image: {filename}")
 
-    elif filename.lower().endswith((".pdf", ".txt")):
-        src_new = os.path.join(target_folder, filename)
-        dst_folder_new = os.path.join(target_folder, "Docs")
-        os.makedirs(dst_folder_new, exist_ok=True)
-        shutil.move(src_new, dst_folder_new)
-        print(f"Moved Doc: {filename}")
-
-    elif filename.lower().endswith((".zip", ".tar", ".gz", ".deb")):
-        src = os.path.join(target_folder, filename)
-        dst_folder = os.path.join(target_folder, "Archives")
-        os.makedirs(dst_folder, exist_ok=True)
-        shutil.move(src, dst_folder)
-        print(f"Moved Archive: {filename}")
+        print(f"Moved {filename} to {folder_name}")
